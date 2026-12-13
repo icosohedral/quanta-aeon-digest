@@ -1,0 +1,46 @@
+name: Daily Digest Update
+
+on:
+  schedule:
+    # 每天 UTC 00:00（北京时间 08:00）自动运行
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  update-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch and summarize latest articles
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_PER_SOURCE: "5"
+          AI_MODEL: "openai/gpt-4o-mini"
+        run: python scripts/fetch_and_summarize.py
+
+      - name: Commit and push updated data
+        run: |
+          git add data/articles.json archive/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update daily digest ($(date -u +'%Y-%m-%d'))"
+          git push

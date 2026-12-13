@@ -1,0 +1,113 @@
+{
+  "updated_at": "2026-12-13T08:00:00+08:00",
+  "articles": [
+    {
+      "id": "quanta-2026-12-12-prime-gaps",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "数学家在素数分布的随机性猜想上取得关键突破",
+      "title_en": "Mathematicians Make Key Breakthrough on the Randomness of Prime Gaps",
+      "url": "https://www.quantamagazine.org/",
+      "published_at": "2026-12-12",
+      "reading_time": "12 min",
+      "tags": ["数学", "数论", "素数"],
+      "tldr": "新证明将大素数间隔的异常波动上界大幅收紧，使我们对素数是否真正遵循随机模型的理解迈出了近十年来最重要的一步。",
+      "key_points": [
+        "尽管素数由确定性规则定义，但在宏观尺度上其分布表现出惊人的随机性；黎曼猜想正是刻画这种随机性的核心框架。",
+        "研究团队改进了经典筛法与零点密度估计工具，首次在不依赖未证实猜想的前提下，排除了特定尺度上的极端素数空白区间。",
+        "这一技术路线还可迁移至狄利克雷 L-函数族，为解析数论中多个长期悬而未决的均值估计问题提供新杠杆。",
+        "作者指出，距离彻底解决克拉默猜想（Cramér's conjecture）仍有距离，但本次工作打通了此前被认为无法逾越的分析瓶颈。"
+      ]
+    },
+    {
+      "id": "aeon-2026-12-12-attention-economy",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "为什么「无聊」不是时间的浪费，而是深度思考的必要前提",
+      "title_en": "In Praise of Unstructured Boredom: Why Doing Nothing Sustains Deep Thought",
+      "url": "https://aeon.co/",
+      "published_at": "2026-12-12",
+      "reading_time": "16 min",
+      "tags": ["哲学", "心理学", "注意力"],
+      "tldr": "现代人习惯用碎片信息填满每一秒空隙，但这恰恰剥夺了大脑进入默认模式网络进行自我整合与创造性联想的机会。",
+      "key_points": [
+        "从帕斯卡到海德格尔，哲学史一直将「无聊」视为人类直面存在本身、摆脱机械惯性的契机，而非需要立刻消除的故障。",
+        "神经科学研究表明，当外部刺激暂停时，大脑的默认模式网络（DMN）才开始活跃，负责记忆巩固、长期规划与跨域灵感重组。",
+        "算法推荐系统精准狙击了人类对轻微不适的本能逃避，将原本可以转化为反思的空白时间切割为高频多巴胺刺激。",
+        "文章建议以「主动留白」替代被动的数字戒断——例如散步时不听播客、允许自己每周保留固定时段不携带任何屏幕。"
+      ]
+    },
+    {
+      "id": "quanta-2026-12-11-quantum-error",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "量子纠错码的新范式：用更少物理比特实现容错计算",
+      "title_en": "A New Paradigm in Quantum Error Correction Cuts Hardware Overhead Dramatically",
+      "url": "https://www.quantamagazine.org/",
+      "published_at": "2026-12-11",
+      "reading_time": "10 min",
+      "tags": ["量子计算", "物理", "计算机科学"],
+      "tldr": "新一代低密度奇偶校验（qLDPC）量子码在实验平台上验证了远低于传统表面码的开销，让千比特级实用量子计算机的时间表明显提前。",
+      "key_points": [
+        "传统表面码虽然只需要二维近邻连接，但每编码一个逻辑比特往往需要数百甚至上千个物理比特，硬件扩张代价极高。",
+        "新型 qLDPC 方案通过引入少量非局域长程连接，将编码效率提升了一个数量级，同时保持了可接受的解码复杂度。",
+        "中性原子阵列与离子阱架构天然具备动态重排比特的能力，成为率先落地这类高效率纠错码的理想载体。",
+        "下一步的关键挑战在于如何在不破坏容错阈值的条件下，高效执行跨逻辑比特的通用量子门操作。"
+      ]
+    },
+    {
+      "id": "aeon-2026-12-10-urban-memory",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "城市如何遗忘：地图、废墟与集体记忆的政治学",
+      "title_en": "How Cities Forget: Maps, Ruins and the Politics of Collective Memory",
+      "url": "https://aeon.co/",
+      "published_at": "2026-12-10",
+      "reading_time": "18 min",
+      "tags": ["历史", "城市文化", "社会学"],
+      "tldr": "城市更新从来不只是空间规划问题；每一次街道重命名与旧区改造，都在无声地重写市民关于「我们是谁」的共同记忆。",
+      "key_points": [
+        "建筑与街区格局承载着非文字化的历史档案，当物理地标被抹除时，依附其上的口述史与社群认同也会迅速瓦解。",
+        "通过对比柏林、东京与里斯本在战后及灾后重建中的不同选择，作者展示了「保留创伤痕迹」与「彻底翻新」各自的心理代价。",
+        "数字化街景存档看似留住了视觉影像，却无法替代身体在真实空间中行走时触发的多感官记忆。",
+        "真正有生命力的城市保护并非把旧城变成静态博物馆，而是让历史层理与当代日常生活发生持续对话。"
+      ]
+    },
+    {
+      "id": "quanta-2026-12-09-cellular-clock",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "细胞内部隐藏的「多时钟系统」如何协调发育节奏",
+      "title_en": "How Hidden Clocks Inside Cells Synchronize the Tempo of Development",
+      "url": "https://www.quantamagazine.org/",
+      "published_at": "2026-12-09",
+      "reading_time": "9 min",
+      "tags": ["生物学", "发育生物", "复杂系统"],
+      "tldr": "胚胎发育并非由单一主时钟驱动，而是依靠代谢速率、蛋白降解周期与基因振荡网络的多层耦合来精确控制不同物种的生长速度。",
+      "key_points": [
+        "人类与小鼠共享几乎相同的核心发育基因蓝图，但人类胚胎的发育节奏却慢了数倍，原因长期成谜。",
+        "最新单细胞成像实验发现，决定发育速度的并非基因序列差异，而是线粒体代谢通量与蛋白质周转率构成的全局生化节拍。",
+        "人为微调细胞内 NAD+/NADH 比例即可在体外类器官中加快或放慢体节形成周期，证明代谢本身就是时间信号。",
+        "这一发现不仅解释了物种间体型与寿命的演化权衡，也为再生医学中控制干细胞分化时长提供了直接抓手。"
+      ]
+    },
+    {
+      "id": "aeon-2026-12-08-translation-ai",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "当机器能够翻译一切语言，我们还会失去什么？",
+      "title_en": "When Machines Translate Everything, What Remains Untranslatable?",
+      "url": "https://aeon.co/",
+      "published_at": "2026-12-08",
+      "reading_time": "14 min",
+      "tags": ["语言学", "人工智能", "文化"],
+      "tldr": "即时翻译消除了跨语言沟通的摩擦，但恰恰是这种「摩擦」与不可译性，迫使我们真正理解另一种文化看待世界的独特方式。",
+      "key_points": [
+        "将语言视为可无损互换的信息编码是现代计算主义的常见误区，实际上每种语言都内嵌了特定的分类方式与情感纹理。",
+        "统计与神经网络翻译倾向于向高频、平顺的表达收敛，这在无形中削平了文学作品里的陌生感、方言张力与修辞实验。",
+        "学习一门外语的深层价值并不只在于获取实用工具，而在于经历一种「自我偏移」，发现母语并非唯一自然的现实切分方式。",
+        "在 AI 翻译普及的时代，人类译者的角色正从「信息搬运工」转向「文化语境的阐释者与风格守护者」。"
+      ]
+    }
+  ]
+}

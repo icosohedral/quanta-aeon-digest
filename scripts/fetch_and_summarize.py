@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch latest articles from Quanta Magazine & Aeon and summarize via GitHub Models."""
+"""Fetch latest articles from Quanta Magazine & Aeon and summarize via Cloudflare Workers AI."""
 
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import feedparser
 import httpx
 import trafilatura
 from bs4 import BeautifulSoup
-from openai import OpenAI
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT_DIR / "data" / "articles.json"
@@ -43,13 +42,12 @@ SOURCES = [
 ]
 
 MAX_PER_SOURCE = int(os.environ.get("MAX_PER_SOURCE", "5"))
-AI_MODEL = os.environ.get("AI_MODEL", "openai/gpt-4o-mini")
-GITHUB_MODELS_BASE_URL = "https://models.github.ai/inference"
+AI_MODEL = os.environ.get("AI_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
 
-# Keep input safely within GitHub Models free tier (~8k tokens)
-MAX_CONTENT_CHARS = 15000
-HEAD_CHARS = 11500
-TAIL_CHARS = 3500
+# Keep input concise to save daily free Neurons and stay well inside context limits
+MAX_CONTENT_CHARS = 12000
+HEAD_CHARS = 9000
+TAIL_CHARS = 3000
 
 HTTP_HEADERS = {
     "User-Agent": (
@@ -72,7 +70,7 @@ SYSTEM_PROMPT = """你是一位精通科学、哲学与人文社科的资深中�
 - "key_points": 包含 3~4 条要点的字符串数组，每条 45~85 个汉字，层次清晰、有具体信息量，不要空泛套话。
 - "tags": 包含 2~3 个简短中文主题标签的字符串数组（例如：["数学", "数论"] 或 ["哲学", "心理学"]）。
 
-只返回合法 JSON，不要输出 Markdown 代码块或任何额外解释。"""
+只返回合法 JSON 对象本身，不要输出 Markdown 代码块标记或任何额外解释。"""
 
 
 def now_beijing_iso() -> str:
@@ -137,7 +135,6 @@ def fetch_feed(feed_urls: list[str], client: httpx.Client) -> list[Any]:
 
 
 def extract_article_text(url: str, entry: Any, client: httpx.Client) -> str:
-    # 1. Try fetching the full webpage and extracting clean main body
     try:
         resp = client.get(url, timeout=25.0, follow_redirects=True)
         resp.raise_for_status()
@@ -152,7 +149,6 @@ def extract_article_text(url: str, entry: Any, client: httpx.Client) -> str:
     except Exception as exc:
         print(f"[WARN] Page fetch failed for {url}: {exc}", file=sys.stderr)
 
-    # 2. Fallback to RSS content / summary
     chunks = []
     if entry.get("content"):
         for item in entry.content:
@@ -163,8 +159,22 @@ def extract_article_text(url: str, entry: Any, client: httpx.Client) -> str:
     return trim_content("\n\n".join(chunks))
 
 
+def extract_json_object(raw: str) -> dict[str, Any]:
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.DOTALL)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return json.loads(cleaned[start : end + 1])
+        raise
+
+
 def summarize_with_ai(
-    ai_client: OpenAI,
+    http_client: httpx.Client,
+    endpoint: str,
+    api_token: str,
     source_name: str,
     title_en: str,
     article_text: str,
@@ -175,22 +185,43 @@ def summarize_with_ai(
         f"文章正文：\n{article_text}"
     )
 
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": AI_MODEL,
+        "temperature": 0.3,
+        "max_tokens": 900,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+
     last_err: Exception | None = None
     for attempt in range(1, 4):
         try:
-            completion = ai_client.chat.completions.create(
-                model=AI_MODEL,
-                temperature=0.3,
-                response_format={"type": "json_object"},
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_prompt},
-                ],
+            resp = http_client.post(
+                endpoint,
+                headers=headers,
+                json=payload,
+                timeout=60.0,
             )
-            raw = (completion.choices[0].message.content or "").strip()
-            # Guard against accidental fenced code blocks
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL)
-            data = json.loads(raw)
+            if resp.status_code != 200:
+                raise RuntimeError(
+                    f"HTTP {resp.status_code}: {resp.text[:300]}"
+                )
+            body = resp.json()
+            raw = (
+                body.get("choices", [{}])[0]
+                .get("message", {})
+                .get("content", "")
+            )
+            if not raw:
+                raise ValueError(f"Empty AI content: {str(body)[:300]}")
+
+            data = extract_json_object(raw)
 
             title_zh = str(data.get("title_zh", "")).strip() or title_en
             tldr = str(data.get("tldr", "")).strip()
@@ -278,12 +309,18 @@ def write_markdown_archives(articles: list[dict[str, Any]]) -> None:
 
 
 def main() -> int:
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if not token:
-        print("[ERROR] GITHUB_TOKEN environment variable is required.", file=sys.stderr)
+    cf_account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    cf_api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if not cf_account_id or not cf_api_token:
+        print(
+            "[ERROR] CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN environment variables are required.",
+            file=sys.stderr,
+        )
         return 1
 
-    ai_client = OpenAI(base_url=GITHUB_MODELS_BASE_URL, api_key=token)
+    ai_endpoint = (
+        f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}/ai/v1/chat/completions"
+    )
     existing_by_url = load_existing_articles()
     new_count = 0
 
@@ -315,7 +352,14 @@ def main() -> int:
                     continue
 
                 try:
-                    summary = summarize_with_ai(ai_client, src["name"], title_en, text)
+                    summary = summarize_with_ai(
+                        http_client,
+                        ai_endpoint,
+                        cf_api_token,
+                        src["name"],
+                        title_en,
+                        text,
+                    )
                 except Exception as exc:
                     print(f"[ERROR] Failed to summarize {url}: {exc}", file=sys.stderr)
                     continue
@@ -333,9 +377,8 @@ def main() -> int:
                     "key_points": summary["key_points"],
                 }
                 new_count += 1
-                time.sleep(1.5)
+                time.sleep(1.0)
 
-    # Permanently keep all historical articles without truncation
     merged = sorted(
         existing_by_url.values(),
         key=lambda x: (x.get("published_at", ""), x.get("id", "")),

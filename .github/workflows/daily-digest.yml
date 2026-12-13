@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 jobs:
   update-digest:
@@ -28,9 +27,10 @@ jobs:
 
       - name: Fetch and summarize latest articles
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           MAX_PER_SOURCE: "5"
-          AI_MODEL: "openai/gpt-4o-mini"
+          AI_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
         run: python scripts/fetch_and_summarize.py
 
       - name: Commit and push updated data

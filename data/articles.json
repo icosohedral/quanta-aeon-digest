@@ -1,112 +1,214 @@
 {
-  "updated_at": "2026-12-13T08:00:00+08:00",
+  "updated_at": "2026-12-13T23:32:26+08:00",
   "articles": [
     {
-      "id": "quanta-2026-12-12-prime-gaps",
+      "id": "quanta-6372549b90",
       "source": "quanta",
       "source_name": "Quanta Magazine",
-      "title_zh": "数学家在素数分布的随机性猜想上取得关键突破",
-      "title_en": "Mathematicians Make Key Breakthrough on the Randomness of Prime Gaps",
-      "url": "https://www.quantamagazine.org/",
-      "published_at": "2026-12-12",
-      "reading_time": "12 min",
-      "tags": ["数学", "数论", "素数"],
-      "tldr": "新证明将大素数间隔的异常波动上界大幅收紧，使我们对素数是否真正遵循随机模型的理解迈出了近十年来最重要的一步。",
-      "key_points": [
-        "尽管素数由确定性规则定义，但在宏观尺度上其分布表现出惊人的随机性；黎曼猜想正是刻画这种随机性的核心框架。",
-        "研究团队改进了经典筛法与零点密度估计工具，首次在不依赖未证实猜想的前提下，排除了特定尺度上的极端素数空白区间。",
-        "这一技术路线还可迁移至狄利克雷 L-函数族，为解析数论中多个长期悬而未决的均值估计问题提供新杠杆。",
-        "作者指出，距离彻底解决克拉默猜想（Cramér's conjecture）仍有距离，但本次工作打通了此前被认为无法逾越的分析瓶颈。"
-      ]
-    },
-    {
-      "id": "aeon-2026-12-12-attention-economy",
-      "source": "aeon",
-      "source_name": "Aeon",
-      "title_zh": "为什么「无聊」不是时间的浪费，而是深度思考的必要前提",
-      "title_en": "In Praise of Unstructured Boredom: Why Doing Nothing Sustains Deep Thought",
-      "url": "https://aeon.co/",
-      "published_at": "2026-12-12",
-      "reading_time": "16 min",
-      "tags": ["哲学", "心理学", "注意力"],
-      "tldr": "现代人习惯用碎片信息填满每一秒空隙，但这恰恰剥夺了大脑进入默认模式网络进行自我整合与创造性联想的机会。",
-      "key_points": [
-        "从帕斯卡到海德格尔，哲学史一直将「无聊」视为人类直面存在本身、摆脱机械惯性的契机，而非需要立刻消除的故障。",
-        "神经科学研究表明，当外部刺激暂停时，大脑的默认模式网络（DMN）才开始活跃，负责记忆巩固、长期规划与跨域灵感重组。",
-        "算法推荐系统精准狙击了人类对轻微不适的本能逃避，将原本可以转化为反思的空白时间切割为高频多巴胺刺激。",
-        "文章建议以「主动留白」替代被动的数字戒断——例如散步时不听播客、允许自己每周保留固定时段不携带任何屏幕。"
-      ]
-    },
-    {
-      "id": "quanta-2026-12-11-quantum-error",
-      "source": "quanta",
-      "source_name": "Quanta Magazine",
-      "title_zh": "量子纠错码的新范式：用更少物理比特实现容错计算",
-      "title_en": "A New Paradigm in Quantum Error Correction Cuts Hardware Overhead Dramatically",
-      "url": "https://www.quantamagazine.org/",
+      "title_zh": "人工智能席卷数学领域",
+      "title_en": "The AI Avalanche Continues to Sweep Over Math",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
       "published_at": "2026-12-11",
-      "reading_time": "10 min",
-      "tags": ["量子计算", "物理", "计算机科学"],
-      "tldr": "新一代低密度奇偶校验（qLDPC）量子码在实验平台上验证了远低于传统表面码的开销，让千比特级实用量子计算机的时间表明显提前。",
+      "tags": [
+        "人工智能",
+        "数学",
+        "数论"
+      ],
+      "tldr": "人工智能在数学领域取得多项重大突破，包括解决不变子空间问题、平滑庞加莱猜想等，数学家们对此既感到兴奋又担忧其对人类数学创造力的影响",
       "key_points": [
-        "传统表面码虽然只需要二维近邻连接，但每编码一个逻辑比特往往需要数百甚至上千个物理比特，硬件扩张代价极高。",
-        "新型 qLDPC 方案通过引入少量非局域长程连接，将编码效率提升了一个数量级，同时保持了可接受的解码复杂度。",
-        "中性原子阵列与离子阱架构天然具备动态重排比特的能力，成为率先落地这类高效率纠错码的理想载体。",
-        "下一步的关键挑战在于如何在不破坏容错阈值的条件下，高效执行跨逻辑比特的通用量子门操作。"
+        "人工智能模型Anthropic和OpenAI在短时间内解决了多个数学难题，包括不变子空间问题和平滑庞加莱猜想",
+        "数学家Levent Alpöge利用人工智能模型Claude发现了多个重要的数论结果，包括著名的abc猜想",
+        "人工智能在数学领域的应用引发了人们对其对人类数学创造力影响的担忧和讨论",
+        "数学家们认为人工智能可以帮助人类探索新的数学领域和发现新的数学规律"
       ]
     },
     {
-      "id": "aeon-2026-12-10-urban-memory",
+      "id": "aeon-e5dac4b481",
       "source": "aeon",
       "source_name": "Aeon",
-      "title_zh": "城市如何遗忘：地图、废墟与集体记忆的政治学",
-      "title_en": "How Cities Forget: Maps, Ruins and the Politics of Collective Memory",
-      "url": "https://aeon.co/",
-      "published_at": "2026-12-10",
-      "reading_time": "18 min",
-      "tags": ["历史", "城市文化", "社会学"],
-      "tldr": "城市更新从来不只是空间规划问题；每一次街道重命名与旧区改造，都在无声地重写市民关于「我们是谁」的共同记忆。",
+      "title_zh": "马赫的辩护",
+      "title_en": "The vindication of Ernst Mach?",
+      "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+      "published_at": "2026-12-11",
+      "tags": [
+        "哲学",
+        "物理学",
+        "量子力学"
+      ],
+      "tldr": "物理学家和哲学家马赫认为，世界是由观察者经验构成的，而不是一个独立的客观现实。他的观点在量子力学的发展中得到了验证和支持",
       "key_points": [
-        "建筑与街区格局承载着非文字化的历史档案，当物理地标被抹除时，依附其上的口述史与社群认同也会迅速瓦解。",
-        "通过对比柏林、东京与里斯本在战后及灾后重建中的不同选择，作者展示了「保留创伤痕迹」与「彻底翻新」各自的心理代价。",
-        "数字化街景存档看似留住了视觉影像，却无法替代身体在真实空间中行走时触发的多感官记忆。",
-        "真正有生命力的城市保护并非把旧城变成静态博物馆，而是让历史层理与当代日常生活发生持续对话。"
+        "马赫认为物理学应该描述观察者经验，而不是独立的客观现实",
+        "他与普朗克的争论是关于物理学的基本任务和世界的本质",
+        "量子力学的发展支持了马赫的观点，即世界是由观察者信息构成的",
+        "这一观点挑战了传统的客观现实观念，并对我们理解世界和自身的关系有着深远的影响"
       ]
     },
     {
-      "id": "quanta-2026-12-09-cellular-clock",
+      "id": "aeon-e75a09f68d",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "尼姑的日常与信仰",
+      "title_en": "Ani",
+      "url": "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
+      "published_at": "2026-12-10",
+      "tags": [
+        "佛教",
+        "尼姑",
+        "信仰"
+      ],
+      "tldr": "纪录片《Ani》记录了尼泊尔一座藏传佛教寺院中的尼姑日常生活，展现了她们如何将祈祷与日常任务融为一体",
+      "key_points": [
+        "纪录片《Ani》记录了尼泊尔一座藏传佛教寺院中的尼姑日常生活",
+        "尼姑们将祈祷与日常任务如做饭和清洁融为一体",
+        "纪录片通过音频和视觉呈现了寺院的宁静氛围",
+        "尼姑的生活方式体现了精神与物质的统一"
+      ]
+    },
+    {
+      "id": "aeon-9c8eb06c0e",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "生态系统的重要性",
+      "title_en": "Our vital systems",
+      "url": "https://aeon.co/essays/why-do-so-few-nations-know-which-ecosystems-they-have",
+      "published_at": "2026-12-10",
+      "tags": [
+        "生态学",
+        "环境保护",
+        "可持续发展"
+      ],
+      "tldr": "生态系统是地球上基本的功能单位，提供食物、清洁空气、淡水和药用植物等，保护生态系统对于人类的生存和发展至关重要",
+      "key_points": [
+        "生态系统是地球上基本的功能单位，提供多种生态服务",
+        "保护生态系统对于人类的生存和发展至关重要，但目前许多国家尚未重视生态系统保护",
+        "传统的物种保护方法存在局限性，需要转向生态系统保护",
+        "社会需要改变对自然的看法，认识到生态系统的重要性和价值"
+      ]
+    },
+    {
+      "id": "quanta-9e3e05c57f",
       "source": "quanta",
       "source_name": "Quanta Magazine",
-      "title_zh": "细胞内部隐藏的「多时钟系统」如何协调发育节奏",
-      "title_en": "How Hidden Clocks Inside Cells Synchronize the Tempo of Development",
-      "url": "https://www.quantamagazine.org/",
+      "title_zh": "人工智能解量子场理论",
+      "title_en": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+      "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
       "published_at": "2026-12-09",
-      "reading_time": "9 min",
-      "tags": ["生物学", "发育生物", "复杂系统"],
-      "tldr": "胚胎发育并非由单一主时钟驱动，而是依靠代谢速率、蛋白降解周期与基因振荡网络的多层耦合来精确控制不同物种的生长速度。",
+      "tags": [
+        "人工智能",
+        "量子场理论",
+        "数学物理"
+      ],
+      "tldr": "人工智能在量子场理论中取得突破，部分解决了杨-米尔斯千禧年问题，为理解量子世界提供了新的数学基础",
       "key_points": [
-        "人类与小鼠共享几乎相同的核心发育基因蓝图，但人类胚胎的发育节奏却慢了数倍，原因长期成谜。",
-        "最新单细胞成像实验发现，决定发育速度的并非基因序列差异，而是线粒体代谢通量与蛋白质周转率构成的全局生化节拍。",
-        "人为微调细胞内 NAD+/NADH 比例即可在体外类器官中加快或放慢体节形成周期，证明代谢本身就是时间信号。",
-        "这一发现不仅解释了物种间体型与寿命的演化权衡，也为再生医学中控制干细胞分化时长提供了直接抓手。"
+        "人工智能模型成功构造了杨-米尔斯场，解决了量子场理论中的一个长期问题",
+        "这一突破为理解量子世界提供了新的数学基础，证实了威尔逊的renomalization方法的有效性",
+        "研究人员希望人工智能能够继续帮助理解量子场理论的其他方面，甚至可能发展出一种新的量子场理论的普遍计算方法",
+        "人工智能的应用正在改变数学和物理学的研究方式，促进了合作和开源式的研究方法"
       ]
     },
     {
-      "id": "aeon-2026-12-08-translation-ai",
+      "id": "aeon-89d4ec53a8",
       "source": "aeon",
       "source_name": "Aeon",
-      "title_zh": "当机器能够翻译一切语言，我们还会失去什么？",
-      "title_en": "When Machines Translate Everything, What Remains Untranslatable?",
-      "url": "https://aeon.co/",
-      "published_at": "2026-12-08",
-      "reading_time": "14 min",
-      "tags": ["语言学", "人工智能", "文化"],
-      "tldr": "即时翻译消除了跨语言沟通的摩擦，但恰恰是这种「摩擦」与不可译性，迫使我们真正理解另一种文化看待世界的独特方式。",
+      "title_zh": "绿色阿拉伯的谜团",
+      "title_en": "The mystery of ‘Green Arabia’",
+      "url": "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
+      "published_at": "2026-12-09",
+      "tags": [
+        "考古学",
+        "环境科学",
+        "人类迁徙"
+      ],
+      "tldr": "阿拉伯半岛的鲁卜哈利沙漠曾经是绿意盎然的，拥有湖泊和野生动物，但考古发现显示人类并没有在此定居，挑战了传统的迁徙理论",
       "key_points": [
-        "将语言视为可无损互换的信息编码是现代计算主义的常见误区，实际上每种语言都内嵌了特定的分类方式与情感纹理。",
-        "统计与神经网络翻译倾向于向高频、平顺的表达收敛，这在无形中削平了文学作品里的陌生感、方言张力与修辞实验。",
-        "学习一门外语的深层价值并不只在于获取实用工具，而在于经历一种「自我偏移」，发现母语并非唯一自然的现实切分方式。",
-        "在 AI 翻译普及的时代，人类译者的角色正从「信息搬运工」转向「文化语境的阐释者与风格守护者」。"
+        "鲁卜哈利沙漠曾经是绿意盎然的，拥有湖泊和野生动物",
+        "考古发现显示人类并没有在此定居，挑战了传统的迁徙理论",
+        "新的理论认为人类迁徙可能与环境因素有关",
+        "考古发现为人类迁徙理论提供了新的视角"
+      ]
+    },
+    {
+      "id": "aeon-105e2c2c62",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "资本主义的全球视野",
+      "title_en": "The whole of capitalism",
+      "url": "https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role",
+      "published_at": "2026-12-08",
+      "tags": [
+        "资本主义",
+        "全球化",
+        "经济史"
+      ],
+      "tldr": "传统的欧洲中心主义观点难以解释亚洲的经济崛起，重新审视资本主义的历史有助于我们理解当今世界",
+      "key_points": [
+        "欧洲中心主义的资本主义历史观点忽略了亚洲和其他地区的贡献",
+        "全球化的资本主义历史表明，亚洲在经济发展中发挥了重要作用",
+        "资本主义的发展不仅仅依赖于欧洲的理性和制度，还依赖于全球范围内的多样化劳动制度和政治形式",
+        "重新审视资本主义的历史有助于我们理解当今世界的挑战和机遇"
+      ]
+    },
+    {
+      "id": "quanta-4ecd930c2b",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "波尔兹曼大脑的荒谬性",
+      "title_en": "What Can We Learn From the Absurdity of Boltzmann Brains?",
+      "url": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207/",
+      "published_at": "2026-12-07",
+      "tags": [
+        "物理学",
+        "宇宙学",
+        "哲学"
+      ],
+      "tldr": "波尔兹曼大脑悖论提出，在宇宙热寂状态下，随机量子波动可能产生复杂结构，包括人类大脑，挑战我们对现实的理解",
+      "key_points": [
+        "波尔兹曼大脑悖论源自热力学第二定律和宇宙学模型，指出宇宙热寂状态下可能产生随机量子波动",
+        "这些波动可能产生复杂结构，包括人类大脑，挑战我们对现实的理解",
+        "波尔兹曼大脑悖论引发了关于宇宙起源、演化和终结的讨论，以及对我们理解现实的挑战",
+        "科学家们试图通过各种理论和模型来解释和解决这个悖论，但仍然没有一个被广泛接受的解决方案"
+      ]
+    },
+    {
+      "id": "quanta-ae5eaff0c1",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "雪地昆虫如何在极寒中生存",
+      "title_en": "‘They Should Be Dead’: How Snow Insects Survive Freezing Temps",
+      "url": "https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/",
+      "published_at": "2026-12-04",
+      "tags": [
+        "生物学",
+        "昆虫学",
+        "极寒适应"
+      ],
+      "tldr": "研究人员发现雪地昆虫具有独特的基因适应能力，可以在极寒环境中保持活跃，包括产生抗冻蛋白和调节体温等机制",
+      "key_points": [
+        "雪地昆虫可以在极寒环境中保持活跃，甚至可以在零下温度下移动",
+        "研究人员发现雪地昆虫具有独特的基因适应能力，包括产生抗冻蛋白和调节体温等机制",
+        "雪地昆虫的基因组包含来自不同生物的基因，包括鱼类和哺乳动物的抗冻蛋白基因",
+        "研究人员认为雪地昆虫的细胞可能可以产生热量，帮助它们在极寒环境中生存"
+      ]
+    },
+    {
+      "id": "quanta-1f9d98a39a",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "数学家发现公平分配的局限",
+      "title_en": "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+      "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
+      "published_at": "2026-12-02",
+      "tags": [
+        "数学",
+        "公平分配",
+        "博弈论"
+      ],
+      "tldr": "数学家们证明了“公平分配”概念的局限，发现某些情况下无法实现公平分配，这一发现挑战了人们对公平的期望",
+      "key_points": [
+        "数学家们提出了“公平分配”的概念，旨在实现分配的公平性",
+        "研究人员发现，在某些情况下，无法实现公平分配，这一发现挑战了人们对公平的期望",
+        "这一发现表明，公平分配的概念需要重新审视和完善",
+        "研究人员正在探索新的公平分配概念，以取代现有的概念"
       ]
     }
   ]

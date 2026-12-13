@@ -78,7 +78,7 @@ let hidePopoverTimer = null;
 let activePopoverTarget = null;
 
 function isMobileSheetMode() {
-  return window.matchMedia("(max-width: 600px)").matches;
+  return window.matchMedia("(max-width: 768px)").matches;
 }
 
 function isTwoColumnDesktop() {
@@ -343,8 +343,15 @@ function bindEvents() {
       return;
     }
 
-    const tldr = e.target.closest(".card-tldr");
-    if (tldr && (isMobileSheetMode() || window.matchMedia("(hover: none)").matches)) {
+    // On mobile/touch, tap anywhere in card content (except the original-article title link) to show key points
+    const content = e.target.closest(".card-content");
+    if (
+      content &&
+      !e.target.closest(".card-title-link") &&
+      (isMobileSheetMode() || window.matchMedia("(hover: none)").matches)
+    ) {
+      const tldr = content.querySelector(".card-tldr");
+      if (!tldr) return;
       if (activePopoverTarget === tldr && els.popover.classList.contains("visible")) {
         hidePopoverImmediately();
       } else {

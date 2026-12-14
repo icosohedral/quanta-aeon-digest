@@ -15,7 +15,8 @@
   --lesswrong: #4854a8;
   --lesswrong-bg: #eef0fa;
   --accent: #1b1a17;
-  --star: #d4941a;
+  --read-accent: #2f7d57;
+  --read-bg: #ebf6f0;
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -45,7 +46,8 @@
   --lesswrong: #8492eb;
   --lesswrong-bg: rgba(132, 146, 235, 0.16);
   --accent: #f0ede6;
-  --star: #ebb03c;
+  --read-accent: #52b788;
+  --read-bg: rgba(82, 183, 136, 0.14);
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -278,28 +280,39 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.bookmark-btn {
+.read-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 8px;
+  gap: 0.3rem;
+  height: 28px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   background: transparent;
   color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.bookmark-btn:hover {
+.read-btn:hover {
+  background: var(--read-bg);
+  border-color: transparent;
+  color: var(--read-accent);
+}
+
+.read-btn.is-read {
+  background: var(--read-bg);
+  border-color: transparent;
+  color: var(--read-accent);
+}
+
+.read-btn.is-read:hover {
   background: var(--surface-subtle);
-  color: var(--ink);
-}
-
-.bookmark-btn.saved {
-  color: var(--star);
+  color: var(--ink-secondary);
 }
 
 /* Card Content */

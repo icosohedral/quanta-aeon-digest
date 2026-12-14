@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261214-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261214-3" />
 </head>
 <body>
   <div class="page-shell">
@@ -31,7 +31,7 @@
         </div>
       </div>
 
-      <!-- Toolbar: Source Tabs + Bookmarks -->
+      <!-- Toolbar: Source Tabs + Read Archive -->
       <div class="toolbar">
         <nav class="source-tabs" aria-label="来源筛选">
           <button class="tab-btn active" data-source="all" type="button">
@@ -46,8 +46,8 @@
           <button class="tab-btn" data-source="lesswrong" type="button">
             <span class="source-dot lesswrong"></span>LessWrong <span class="tab-count" id="count-lesswrong">0</span>
           </button>
-          <button class="tab-btn" data-source="saved" type="button">
-            ★ 收藏 <span class="tab-count" id="count-saved">0</span>
+          <button class="tab-btn" data-source="read" type="button">
+            ✓ 已读 <span class="tab-count" id="count-read">0</span>
           </button>
         </nav>
       </div>
@@ -62,8 +62,8 @@
       <section class="articles-grid" id="articles-grid" aria-live="polite"></section>
 
       <div class="empty-state hidden" id="empty-state">
-        <p class="empty-title">暂无文章</p>
-        <p class="empty-desc">试试切换到其他来源分类查看。</p>
+        <p class="empty-title" id="empty-title">暂无未读文章</p>
+        <p class="empty-desc" id="empty-desc">当前分类的文章都已经看完了。</p>
         <button class="reset-btn" id="reset-filters-btn" type="button">查看全部</button>
       </div>
     </main>
@@ -93,6 +93,6 @@
     <ul class="popover-list" id="popover-list"></ul>
   </div>
 
-  <script src="./app.js?v=20261214-2"></script>
+  <script src="./app.js?v=20261214-3"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const STORAGE_KEYS = {
   theme: "qa_digest_theme",
-  saved: "qa_digest_saved_ids",
+  read: "qa_digest_read_ids",
 };
 
 // Fallback data so opening index.html directly via file:// works seamlessly
@@ -49,7 +49,7 @@ const state = {
   articleMap: new Map(),
   updatedAt: null,
   source: "all",
-  savedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || "[]")),
+  readIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.read) || "[]")),
 };
 
 const els = {
@@ -60,10 +60,12 @@ const els = {
   countQuanta: document.getElementById("count-quanta"),
   countAeon: document.getElementById("count-aeon"),
   countLesswrong: document.getElementById("count-lesswrong"),
-  countSaved: document.getElementById("count-saved"),
+  countRead: document.getElementById("count-read"),
   resultSummary: document.getElementById("result-summary"),
   articlesGrid: document.getElementById("articles-grid"),
   emptyState: document.getElementById("empty-state"),
+  emptyTitle: document.getElementById("empty-title"),
+  emptyDesc: document.getElementById("empty-desc"),
   resetFiltersBtn: document.getElementById("reset-filters-btn"),
   backdrop: document.getElementById("popover-backdrop"),
   popover: document.getElementById("points-popover"),
@@ -114,26 +116,29 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function saveBookmarks() {
-  localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify([...state.savedIds]));
+function saveReadIds() {
+  localStorage.setItem(STORAGE_KEYS.read, JSON.stringify([...state.readIds]));
 }
 
 function getFilteredArticles() {
   return state.articles.filter((item) => {
+    const isRead = state.readIds.has(item.id);
+    if (state.source === "read") return isRead;
+    if (isRead) return false;
     if (state.source === "quanta" && item.source !== "quanta") return false;
     if (state.source === "aeon" && item.source !== "aeon") return false;
     if (state.source === "lesswrong" && item.source !== "lesswrong") return false;
-    if (state.source === "saved" && !state.savedIds.has(item.id)) return false;
     return true;
   });
 }
 
 function renderCounts() {
-  els.countAll.textContent = state.articles.length;
-  els.countQuanta.textContent = state.articles.filter((a) => a.source === "quanta").length;
-  els.countAeon.textContent = state.articles.filter((a) => a.source === "aeon").length;
-  els.countLesswrong.textContent = state.articles.filter((a) => a.source === "lesswrong").length;
-  els.countSaved.textContent = state.articles.filter((a) => state.savedIds.has(a.id)).length;
+  const unread = state.articles.filter((a) => !state.readIds.has(a.id));
+  els.countAll.textContent = unread.length;
+  els.countQuanta.textContent = unread.filter((a) => a.source === "quanta").length;
+  els.countAeon.textContent = unread.filter((a) => a.source === "aeon").length;
+  els.countLesswrong.textContent = unread.filter((a) => a.source === "lesswrong").length;
+  els.countRead.textContent = state.articles.filter((a) => state.readIds.has(a.id)).length;
 }
 
 function fitTextSingleLine(el, maxPx, minPx) {
@@ -176,10 +181,18 @@ function fitAllTitles() {
 function renderArticles() {
   hidePopoverImmediately();
   const list = getFilteredArticles();
-  els.resultSummary.textContent = `共 ${list.length} 篇文章`;
+  els.resultSummary.textContent =
+    state.source === "read" ? `已读 ${list.length} 篇文章` : `未读 ${list.length} 篇文章`;
 
   if (list.length === 0) {
     els.articlesGrid.innerHTML = "";
+    if (state.source === "read") {
+      els.emptyTitle.textContent = "暂无已读文章";
+      els.emptyDesc.textContent = "点击文章右上角的「已读」按钮，即可将其归档到这里。";
+    } else {
+      els.emptyTitle.textContent = "全部已读";
+      els.emptyDesc.textContent = "当前分类没有未读文章，可切换其他来源或在「已读」中回看。";
+    }
     els.emptyState.classList.remove("hidden");
     return;
   }
@@ -187,7 +200,7 @@ function renderArticles() {
   els.emptyState.classList.add("hidden");
   els.articlesGrid.innerHTML = list
     .map((item) => {
-      const isSaved = state.savedIds.has(item.id);
+      const isRead = state.readIds.has(item.id);
       const tagsHtml = (item.tags || [])
         .map((t) => `<span class="mini-tag">#${escapeHtml(t)}</span>`)
         .join("");
@@ -199,10 +212,11 @@ function renderArticles() {
               <span class="source-badge ${escapeHtml(item.source)}">${escapeHtml(item.source_name)}</span>
               <span class="meta-text">${escapeHtml(item.published_at)}</span>
             </div>
-            <button class="bookmark-btn ${isSaved ? "saved" : ""}" data-action="bookmark" type="button" title="${isSaved ? "取消收藏" : "收藏稍后阅读"}" aria-label="收藏">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            <button class="read-btn ${isRead ? "is-read" : ""}" data-action="toggle-read" type="button" title="${isRead ? "移回未读" : "标记为已读"}" aria-label="${isRead ? "移回未读" : "标记为已读"}">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
+              <span>${isRead ? "移回未读" : "已读"}</span>
             </button>
           </div>
 
@@ -308,19 +322,19 @@ function bindEvents() {
     });
   });
 
-  // Bookmark clicks & Mobile tap on summary to open bottom sheet
+  // Mark read/unread clicks & Mobile tap on summary to open bottom sheet
   els.articlesGrid.addEventListener("click", (e) => {
     const card = e.target.closest(".article-card");
     if (!card) return;
     const id = card.dataset.id;
 
-    if (e.target.closest('[data-action="bookmark"]')) {
-      if (state.savedIds.has(id)) {
-        state.savedIds.delete(id);
+    if (e.target.closest('[data-action="toggle-read"]')) {
+      if (state.readIds.has(id)) {
+        state.readIds.delete(id);
       } else {
-        state.savedIds.add(id);
+        state.readIds.add(id);
       }
-      saveBookmarks();
+      saveReadIds();
       renderCounts();
       renderArticles();
       return;

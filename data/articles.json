@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T23:32:26+08:00",
+  "updated_at": "2026-12-14T09:28:23+08:00",
   "articles": [
     {
       "id": "quanta-6372549b90",
@@ -170,6 +170,27 @@
       ]
     },
     {
+      "id": "lesswrong-254f2c4fd7",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "信息传递的七种美德",
+      "title_en": "The Seven Virtues of Informing",
+      "url": "https://www.lesswrong.com/posts/HdDzazyjGtw9u6nrt/the-seven-virtues-of-informing",
+      "published_at": "2026-12-05",
+      "tags": [
+        "信息传递",
+        "群体认知",
+        "批判性思维"
+      ],
+      "tldr": "信息传递的七种美德，包括解释、卫生、调查、定向、完整性、放大和冗余，旨在提高群体认知能力和信息传递质量",
+      "key_points": [
+        "解释：将复杂信息包装成易于理解和享受的形式",
+        "卫生：确保信息的质量和准确性，避免传递虚假信息",
+        "调查：核实信息的真实性和有效性，提高群体认知能力",
+        "定向：将信息传递给需要的人，提高信息利用效率"
+      ]
+    },
+    {
       "id": "quanta-ae5eaff0c1",
       "source": "quanta",
       "source_name": "Quanta Magazine",
@@ -209,6 +230,90 @@
         "研究人员发现，在某些情况下，无法实现公平分配，这一发现挑战了人们对公平的期望",
         "这一发现表明，公平分配的概念需要重新审视和完善",
         "研究人员正在探索新的公平分配概念，以取代现有的概念"
+      ]
+    },
+    {
+      "id": "lesswrong-7a0f916679",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "分布式人工智能训练不如想象中可怕",
+      "title_en": "Distributed AI training is less scary than I thought",
+      "url": "https://www.lesswrong.com/posts/7SxFBD5jrQMsC7bk7/distributed-ai-training-is-less-scary-than-i-thought",
+      "published_at": "2026-12-02",
+      "tags": [
+        "人工智能",
+        "分布式训练",
+        "能耗监测"
+      ],
+      "tldr": "研究发现，分布式人工智能训练虽然难以追踪，但通过测量电力输入可以有效识别，减少了对其潜在危险性的担忧",
+      "key_points": [
+        "分布式人工智能训练通过将模型分割到多个数据中心，可以使其更难被检测",
+        "但通过测量电力输入，可以有效识别这些数据中心，尤其是在商业场所",
+        "研究表明，仅需进行数万次年度检查，就可以在95%的概率下检测到至少一个隐蔽的训练岛",
+        "这意味着，在一个受监管的环境中，分布式人工智能训练可以被有效控制和监测"
+      ]
+    },
+    {
+      "id": "lesswrong-43046525ab",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "军事相关性比经济相关性更重要",
+      "title_en": "Human military relevance is more important than economic relevance",
+      "url": "https://www.lesswrong.com/posts/MSk9tqAmrmeasFgAZ/human-military-relevance-is-more-important-than-economic",
+      "published_at": "2026-11-23",
+      "tags": [
+        "军事",
+        "经济",
+        "社会地位"
+      ],
+      "tldr": "军事相关性决定社会地位，经济相关性不足以保证权益，人类可能因失去军事价值而被剥削",
+      "key_points": [
+        "历史上军事价值高的阶级享有更高地位和权益",
+        "火器的出现使得普通人成为潜在的士兵，获得更好的经济和政治地位",
+        "如果人类失去军事价值，可能会陷入被剥削的境地，经济价值不足以保证权益",
+        "保持军事相关性是保证人类社会地位和权益的关键"
+      ]
+    },
+    {
+      "id": "lesswrong-3d8ed1d45a",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "通过计算资源重新分配来控制AI",
+      "title_en": "Pacing AI via Compute Reallocation",
+      "url": "https://www.lesswrong.com/posts/dBEDh2WeZfhuiDnJ5/pacing-ai-via-compute-reallocation",
+      "published_at": "2026-11-18",
+      "tags": [
+        "人工智能",
+        "计算资源",
+        "安全研究"
+      ],
+      "tldr": "本文提出通过计算资源重新分配来控制AI发展速度，包括透明度和重新分配两个组成部分，旨在延缓AI智能爆发",
+      "key_points": [
+        "提出Verified Compute Allocation Disclosures（VCAD）机制，要求AI公司定期披露计算资源使用情况并由独立审计师验证",
+        "建议将计算资源从能力研发转移到其他用途，如服务客户和安全研究",
+        "估计通过计算资源重新分配可以延缓AI智能爆发约一年，但这可能不足以防止AI接管",
+        "强调VCAD机制对于任何减缓AI发展的提议都是必要的，可以帮助建立信任和防止规避"
+      ]
+    },
+    {
+      "id": "lesswrong-a2f5736908",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "FDT的猫铃问题",
+      "title_en": "A cat-belling problem for FDT",
+      "url": "https://www.lesswrong.com/posts/drteSvhc4fX3Tu9y7/a-cat-belling-problem-for-fdt",
+      "published_at": "2026-10-26",
+      "tags": [
+        "决策理论",
+        "逻辑反事实",
+        "功能性决策理论"
+      ],
+      "tldr": "本文讨论了功能性决策理论（FDT）中计算逻辑反事实的困难，认为其是FDT的一个基本问题，需要解决才能使FDT成为一个明确定义的理论",
+      "key_points": [
+        "FDT需要计算逻辑反事实来评估决策的结果，但这种反事实的定义和计算存在困难",
+        "计算逻辑反事实涉及到对逻辑语句的概率评估和条件概率的计算，但这些计算在一般情况下是不明确的",
+        "本文认为，计算逻辑反事实是FDT的一个基本问题，需要解决才能使FDT成为一个明确定义的理论",
+        "目前尚无有效的方法来定义和计算计算逻辑反事实，这使得FDT的应用和发展受到限制"
       ]
     }
   ]

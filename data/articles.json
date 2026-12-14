@@ -1,6 +1,69 @@
 {
-  "updated_at": "2026-12-14T09:28:23+08:00",
+  "updated_at": "2026-12-15T01:26:21+08:00",
   "articles": [
+    {
+      "id": "quanta-b471200f58",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "蛋白质折叠专家与数学家对话",
+      "title_en": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "published_at": "2026-12-14",
+      "tags": [
+        "人工智能",
+        "生物学",
+        "数学"
+      ],
+      "tldr": "蛋白质折叠问题的解决引发了数学界的震荡，专家呼吁数学家不要抵制AI的发展",
+      "key_points": [
+        "AlphaFold的出现使蛋白质折叠问题得到解决，导致生物学界的震荡",
+        "AI的发展使得数学界面临新的挑战，需要重新定义科学研究的方法",
+        "蛋白质折叠专家认为，AI的发展是不可逆转的，数学家应该寻找新的研究方向",
+        "科学研究的目标不仅是增加人类的理解，还包括改善人类的福祉"
+      ]
+    },
+    {
+      "id": "aeon-7708b7b53e",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "自由主义的绝对主义",
+      "title_en": "Liberal absolutism",
+      "url": "https://aeon.co/essays/louis-hartzs-critique-of-the-liberal-tradition-in-america",
+      "published_at": "2026-12-14",
+      "tags": [
+        "政治哲学",
+        "自由主义",
+        "美国政治"
+      ],
+      "tldr": "哈茨的《美国的自由主义传统》批判了美国对自由资本主义的盲目崇拜，认为这种意识形态的狭隘性使美国政治文化变得肤浅和反哲学",
+      "key_points": [
+        "哈茨的《美国的自由主义传统》是对美国政治文化的批判，认为其对自由资本主义的崇拜导致了政治的功能失调",
+        "哈茨认为美国历史上缺乏对自由主义的挑战，导致了一个肤浅和反哲学的政治文化",
+        "哈茨的批判不仅针对自由主义，还针对美国的民族主义和帝国主义意识形态",
+        "哈茨的思想被误解为冷战自由主义，但实际上他主张一种解放性的世界主义政治"
+      ]
+    },
+    {
+      "id": "aeon-428fb0ed6f",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "森林是否有感知能力",
+      "title_en": "Do forests feel?",
+      "url": "https://aeon.co/videos/why-scientists-are-asking-a-once-taboo-question-are-plants-conscious",
+      "published_at": "2026-12-14",
+      "tags": [
+        "生态学",
+        "植物学",
+        "意识研究"
+      ],
+      "tldr": "科学家开始探讨植物是否具有意识，挑战传统的西方科学观念",
+      "key_points": [
+        "森林生态学教授苏珊·西马德研究树木通过地下真菌网络共享营养",
+        "科学家使用“合作”、“记忆”和“智能”等词描述植物能力",
+        "西方科学的谨慎性质和潜在局限性被讨论",
+        "植物意识的概念挑战传统的生物学和生态学观念"
+      ]
+    },
     {
       "id": "quanta-6372549b90",
       "source": "quanta",

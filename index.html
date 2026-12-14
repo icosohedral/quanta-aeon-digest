@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261214-1" />
 </head>
 <body>
   <div class="page-shell">
@@ -31,7 +31,7 @@
         </div>
       </div>
 
-      <!-- Toolbar: Source Tabs + Search + Bookmarks -->
+      <!-- Toolbar: Source Tabs + Bookmarks -->
       <div class="toolbar">
         <nav class="source-tabs" aria-label="来源筛选">
           <button class="tab-btn active" data-source="all" type="button">
@@ -47,19 +47,6 @@
             ★ 收藏 <span class="tab-count" id="count-saved">0</span>
           </button>
         </nav>
-
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="搜索标题、要点或标签..."
-            autocomplete="off"
-          />
-        </div>
       </div>
     </header>
 
@@ -72,9 +59,9 @@
       <section class="articles-grid" id="articles-grid" aria-live="polite"></section>
 
       <div class="empty-state hidden" id="empty-state">
-        <p class="empty-title">没有找到匹配的文章</p>
-        <p class="empty-desc">试试清空搜索关键词或切换其他来源。</p>
-        <button class="reset-btn" id="reset-filters-btn" type="button">重置筛选</button>
+        <p class="empty-title">暂无文章</p>
+        <p class="empty-desc">试试切换到其他来源分类查看。</p>
+        <button class="reset-btn" id="reset-filters-btn" type="button">查看全部</button>
       </div>
     </main>
 
@@ -103,6 +90,6 @@
     <ul class="popover-list" id="popover-list"></ul>
   </div>
 
-  <script src="./app.js?v=20261213-2"></script>
+  <script src="./app.js?v=20261214-1"></script>
 </body>
 </html>

@@ -49,7 +49,6 @@ const state = {
   articleMap: new Map(),
   updatedAt: null,
   source: "all",
-  query: "",
   savedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || "[]")),
 };
 
@@ -61,7 +60,6 @@ const els = {
   countQuanta: document.getElementById("count-quanta"),
   countAeon: document.getElementById("count-aeon"),
   countSaved: document.getElementById("count-saved"),
-  searchInput: document.getElementById("search-input"),
   resultSummary: document.getElementById("result-summary"),
   articlesGrid: document.getElementById("articles-grid"),
   emptyState: document.getElementById("empty-state"),
@@ -120,23 +118,10 @@ function saveBookmarks() {
 }
 
 function getFilteredArticles() {
-  const q = state.query.trim().toLowerCase();
   return state.articles.filter((item) => {
     if (state.source === "quanta" && item.source !== "quanta") return false;
     if (state.source === "aeon" && item.source !== "aeon") return false;
     if (state.source === "saved" && !state.savedIds.has(item.id)) return false;
-    if (q) {
-      const haystack = [
-        item.title_zh,
-        item.title_en,
-        item.tldr,
-        ...(item.key_points || []),
-        ...(item.tags || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
     return true;
   });
 }
@@ -320,11 +305,6 @@ function bindEvents() {
     });
   });
 
-  els.searchInput.addEventListener("input", (e) => {
-    state.query = e.target.value;
-    renderArticles();
-  });
-
   // Bookmark clicks & Mobile tap on summary to open bottom sheet
   els.articlesGrid.addEventListener("click", (e) => {
     const card = e.target.closest(".article-card");
@@ -419,8 +399,6 @@ function bindEvents() {
 
   els.resetFiltersBtn.addEventListener("click", () => {
     state.source = "all";
-    state.query = "";
-    els.searchInput.value = "";
     els.sourceTabs.forEach((b) => b.classList.toggle("active", b.dataset.source === "all"));
     renderArticles();
   });

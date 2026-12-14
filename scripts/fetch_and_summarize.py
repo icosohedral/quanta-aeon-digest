@@ -257,22 +257,24 @@ def summarize_with_ai(
     raise RuntimeError(f"AI summarization failed after retries: {last_err}")
 
 
-def load_existing_articles() -> dict[str, dict[str, Any]]:
+def load_existing_state() -> tuple[dict[str, dict[str, Any]], str]:
     if not DATA_PATH.exists():
-        return {}
+        return {}, ""
     try:
         payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        updated_at = str(payload.get("updated_at") or "")
         articles = payload.get("articles", [])
-        return {
+        by_url = {
             a["url"]: a
             for a in articles
             if isinstance(a, dict)
             and a.get("url")
             and a["url"] not in MOCK_URLS
         }
+        return by_url, updated_at
     except Exception as exc:
         print(f"[WARN] Could not load existing data: {exc}", file=sys.stderr)
-        return {}
+        return {}, ""
 
 
 def write_markdown_archives(articles: list[dict[str, Any]]) -> None:
@@ -321,7 +323,7 @@ def main() -> int:
     ai_endpoint = (
         f"https://api.cloudflare.com/client/v4/accounts/{cf_account_id}/ai/v1/chat/completions"
     )
-    existing_by_url = load_existing_articles()
+    existing_by_url, prev_updated_at = load_existing_state()
     new_count = 0
 
     with httpx.Client(headers=HTTP_HEADERS) as http_client:
@@ -389,17 +391,30 @@ def main() -> int:
         print("[WARN] No articles available to write; keeping existing file.", file=sys.stderr)
         return 0
 
+    now_iso = now_beijing_iso()
+    now_dt = datetime.fromisoformat(now_iso)
+    today_str = now_dt.strftime("%Y-%m-%d")
+    prev_date_str = prev_updated_at[:10] if len(prev_updated_at) >= 10 else ""
+    is_manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"
+    is_daily_heartbeat = now_dt.hour >= 7 and prev_date_str < today_str
+
+    if new_count == 0 and not is_manual and not is_daily_heartbeat:
+        print("[DONE] No new articles and daily heartbeat already updated; skipping write.")
+        return 0
+
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     output = {
-        "updated_at": now_beijing_iso(),
+        "updated_at": now_iso,
         "articles": merged,
     }
     DATA_PATH.write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    write_markdown_archives(merged)
-    print(f"[DONE] Saved {len(merged)} articles ({new_count} new) to {DATA_PATH} and {ARCHIVE_DIR}")
+    if new_count > 0 or not ARCHIVE_DIR.exists():
+        write_markdown_archives(merged)
+    reason = "new articles" if new_count > 0 else ("manual run" if is_manual else "daily morning heartbeat")
+    print(f"[DONE] Saved {len(merged)} articles ({new_count} new, reason={reason}) to {DATA_PATH}")
     return 0
 
 

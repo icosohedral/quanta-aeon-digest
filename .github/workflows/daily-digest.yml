@@ -2,8 +2,8 @@ name: Daily Digest Update
 
 on:
   schedule:
-    # 每天 UTC 00:00（北京时间 08:00）自动运行
-    - cron: "0 0 * * *"
+    # 每小时第 17 分钟运行，避开整点/半点高峰拥堵
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,7 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
           MAX_PER_SOURCE: "5"
           AI_MODEL: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
         run: python scripts/fetch_and_summarize.py

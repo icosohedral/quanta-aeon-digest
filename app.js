@@ -59,6 +59,7 @@ const els = {
   countAll: document.getElementById("count-all"),
   countQuanta: document.getElementById("count-quanta"),
   countAeon: document.getElementById("count-aeon"),
+  countLesswrong: document.getElementById("count-lesswrong"),
   countSaved: document.getElementById("count-saved"),
   resultSummary: document.getElementById("result-summary"),
   articlesGrid: document.getElementById("articles-grid"),
@@ -121,6 +122,7 @@ function getFilteredArticles() {
   return state.articles.filter((item) => {
     if (state.source === "quanta" && item.source !== "quanta") return false;
     if (state.source === "aeon" && item.source !== "aeon") return false;
+    if (state.source === "lesswrong" && item.source !== "lesswrong") return false;
     if (state.source === "saved" && !state.savedIds.has(item.id)) return false;
     return true;
   });
@@ -130,6 +132,7 @@ function renderCounts() {
   els.countAll.textContent = state.articles.length;
   els.countQuanta.textContent = state.articles.filter((a) => a.source === "quanta").length;
   els.countAeon.textContent = state.articles.filter((a) => a.source === "aeon").length;
+  els.countLesswrong.textContent = state.articles.filter((a) => a.source === "lesswrong").length;
   els.countSaved.textContent = state.articles.filter((a) => state.savedIds.has(a.id)).length;
 }
 

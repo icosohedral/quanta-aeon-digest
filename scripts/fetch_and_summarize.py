@@ -39,6 +39,13 @@ SOURCES = [
             "https://aeon.co/feed.rss",
         ],
     },
+    {
+        "key": "lesswrong",
+        "name": "LessWrong",
+        "feeds": [
+            "https://www.lesswrong.com/feed.xml?view=curated",
+        ],
+    },
 ]
 
 MAX_PER_SOURCE = int(os.environ.get("MAX_PER_SOURCE", "5"))
@@ -135,6 +142,18 @@ def fetch_feed(feed_urls: list[str], client: httpx.Client) -> list[Any]:
 
 
 def extract_article_text(url: str, entry: Any, client: httpx.Client) -> str:
+    # Check if RSS already provides rich full-text content (e.g. LessWrong)
+    rss_chunks = []
+    if entry.get("content"):
+        for item in entry.content:
+            if item.get("value"):
+                rss_chunks.append(strip_html(item["value"]))
+    if not rss_chunks and entry.get("summary"):
+        rss_chunks.append(strip_html(entry["summary"]))
+    rss_text = "\n\n".join(rss_chunks).strip()
+    if len(rss_text) >= 1500:
+        return trim_content(rss_text)
+
     try:
         resp = client.get(url, timeout=25.0, follow_redirects=True)
         resp.raise_for_status()
@@ -149,14 +168,7 @@ def extract_article_text(url: str, entry: Any, client: httpx.Client) -> str:
     except Exception as exc:
         print(f"[WARN] Page fetch failed for {url}: {exc}", file=sys.stderr)
 
-    chunks = []
-    if entry.get("content"):
-        for item in entry.content:
-            if item.get("value"):
-                chunks.append(strip_html(item["value"]))
-    if not chunks and entry.get("summary"):
-        chunks.append(strip_html(entry["summary"]))
-    return trim_content("\n\n".join(chunks))
+    return trim_content(rss_text)
 
 
 def extract_json_object(raw: str) -> dict[str, Any]:

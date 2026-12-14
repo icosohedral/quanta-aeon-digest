@@ -12,6 +12,8 @@
   --quanta-bg: #fdf1ec;
   --aeon: #1f6f68;
   --aeon-bg: #edf6f5;
+  --lesswrong: #4854a8;
+  --lesswrong-bg: #eef0fa;
   --accent: #1b1a17;
   --star: #d4941a;
 
@@ -40,6 +42,8 @@
   --quanta-bg: rgba(240, 116, 73, 0.14);
   --aeon: #4db3a8;
   --aeon-bg: rgba(77, 179, 168, 0.14);
+  --lesswrong: #8492eb;
+  --lesswrong-bg: rgba(132, 146, 235, 0.16);
   --accent: #f0ede6;
   --star: #ebb03c;
 
@@ -191,6 +195,7 @@ body {
 
 .source-dot.quanta { background: var(--quanta); }
 .source-dot.aeon { background: var(--aeon); }
+.source-dot.lesswrong { background: var(--lesswrong); }
 
 /* Feed Header */
 .feed-meta-bar {
@@ -260,6 +265,11 @@ body {
 .source-badge.aeon {
   color: var(--aeon);
   background: var(--aeon-bg);
+}
+
+.source-badge.lesswrong {
+  color: var(--lesswrong);
+  background: var(--lesswrong-bg);
 }
 
 .meta-text {
@@ -332,6 +342,10 @@ body {
   color: var(--aeon);
 }
 
+.article-card[data-source="lesswrong"] .card-title-link:hover {
+  color: var(--lesswrong);
+}
+
 .card-title-en {
   margin: 0.25rem 0 0;
   height: 1.35rem;
@@ -364,6 +378,10 @@ body {
 
 .article-card[data-source="aeon"] .card-tldr {
   border-left-color: var(--aeon);
+}
+
+.article-card[data-source="lesswrong"] .card-tldr {
+  border-left-color: var(--lesswrong);
 }
 
 .card-tldr:hover {
@@ -480,6 +498,10 @@ body {
 
 .points-popover[data-source="aeon"] .popover-badge {
   color: var(--aeon);
+}
+
+.points-popover[data-source="lesswrong"] .popover-badge {
+  color: var(--lesswrong);
 }
 
 .popover-close {
@@ -650,17 +672,25 @@ body {
   }
 
   .source-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
     width: 100%;
-    gap: 0.22rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.2rem;
     padding: 0.24rem;
   }
 
+  .source-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .tab-btn {
-    padding: 0.46rem 0.25rem;
+    flex: 1 0 auto;
+    padding: 0.44rem 0.58rem;
     font-size: 0.8rem;
-    gap: 0.24rem;
+    gap: 0.26rem;
   }
 
   .tab-count {

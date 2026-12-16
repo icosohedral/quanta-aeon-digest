@@ -1,6 +1,48 @@
 {
-  "updated_at": "2026-12-16T14:58:38+08:00",
+  "updated_at": "2026-12-17T01:58:01+08:00",
   "articles": [
+    {
+      "id": "quanta-3b15f84b66",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "自转过快的陨石",
+      "title_en": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+      "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+      "published_at": "2026-12-16",
+      "tags": [
+        "天文学",
+        "陨石",
+        "行星防御"
+      ],
+      "tldr": "科学家发现66颗陨石自转速度过快，挑战了传统的陨石结构理论，可能需要新的理论来解释这些陨石的结构和成分",
+      "key_points": [
+        "科学家发现66颗陨石自转速度过快，超过了预期的2.2小时限制",
+        "这些陨石的大小从150米到2.5公里不等，挑战了传统的陨石结构理论",
+        "研究人员认为这些陨石可能是早期形成的巨大陨石的碎片，具有金属丰富的内部结构",
+        "这些发现可能会改变我们对陨石成分和结构的理解，并对行星防御策略产生影响"
+      ]
+    },
+    {
+      "id": "aeon-27e3df1fc8",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "柏拉图的国家之船",
+      "title_en": "Plato’s ship of state",
+      "url": "https://aeon.co/videos/why-plato-believed-charisma-would-steer-democracy-into-tyranny",
+      "published_at": "2026-12-16",
+      "tags": [
+        "哲学",
+        "政治学",
+        "柏拉图"
+      ],
+      "tldr": "柏拉图通过国家之船思想实验批判雅典民主，强调知识在治理中的重要性",
+      "key_points": [
+        "柏拉图的国家之船思想实验批判雅典民主",
+        "他担心民主容易被魅力领袖操控和无序自由",
+        "柏拉图认为治理是一种知识，需要真正懂得治国之道的人来掌舵",
+        "他的思想仍可应用于现代的代议民主制度"
+      ]
+    },
     {
       "id": "aeon-7a1639c526",
       "source": "aeon",

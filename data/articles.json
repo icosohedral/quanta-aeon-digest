@@ -1,6 +1,48 @@
 {
-  "updated_at": "2026-12-17T01:58:01+08:00",
+  "updated_at": "2026-12-17T21:05:02+08:00",
   "articles": [
+    {
+      "id": "aeon-2a44c2e8c0",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "确定性的来世",
+      "title_en": "The afterlife of certainty",
+      "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+      "published_at": "2026-12-17",
+      "tags": [
+        "宗教",
+        "教团",
+        "确定性"
+      ],
+      "tldr": "探索Heaven's Gate教团的信仰和行为，及其对确定性和来世的理解",
+      "key_points": [
+        "Heaven's Gate教团相信有一个物理层面高于人类，称为Next Level",
+        "教团的领导者Applewhite和Nettles提出，成员可以通过牺牲欲望和个人主义来达到Next Level",
+        "教团的信仰和行为导致了1997年39名成员的集体自杀",
+        "现存的教团成员TELAH继续维护网站和传播信息，尽管面临质疑和批评"
+      ]
+    },
+    {
+      "id": "aeon-24fb6edf8f",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "暗物质之谜",
+      "title_en": "The search for dark matter",
+      "url": "https://aeon.co/videos/a-mystery-particle-hidden-black-holes-five-theories-of-dark-matter",
+      "published_at": "2026-12-17",
+      "tags": [
+        "物理学",
+        "宇宙学",
+        "暗物质"
+      ],
+      "tldr": "暗物质的存在使得星系保持在一起，科学家们正在寻找解释这一现象的理论",
+      "key_points": [
+        "暗物质的存在使得星系保持在一起，而不是分散开来",
+        "科学家们提出了五种解释暗物质的理论，包括暗物质粒子和原始黑洞",
+        "暗物质的存在可能与我们对重力的理解有关",
+        "科学家们正在使用多种方法来寻找暗物质的证据"
+      ]
+    },
     {
       "id": "quanta-3b15f84b66",
       "source": "quanta",
@@ -335,6 +377,27 @@
         "研究人员发现雪地昆虫具有独特的基因适应能力，包括产生抗冻蛋白和调节体温等机制",
         "雪地昆虫的基因组包含来自不同生物的基因，包括鱼类和哺乳动物的抗冻蛋白基因",
         "研究人员认为雪地昆虫的细胞可能可以产生热量，帮助它们在极寒环境中生存"
+      ]
+    },
+    {
+      "id": "lesswrong-608fa360ff",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "设置安全密钥",
+      "title_en": "Probably Set Up Security Keys",
+      "url": "https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys",
+      "published_at": "2026-12-04",
+      "tags": [
+        "网络安全",
+        "账户保护",
+        "安全密钥"
+      ],
+      "tldr": "安全密钥是一种小型电子设备，保护账户安全，防止钓鱼攻击，提高安全性",
+      "key_points": [
+        "安全密钥可以防止钓鱼攻击，保护账户安全",
+        "设置安全密钥需要考虑安全性和可用性的平衡",
+        "不同网站对安全密钥的处理方式不同，影响安全性和可用性",
+        "使用安全密钥需要注意保管和备份，以避免丢失或损坏"
       ]
     },
     {

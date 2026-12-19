@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:15:41+08:00",
+  "updated_at": "2026-12-20T04:16:38+08:00",
   "articles": [
     {
       "id": "quanta-223864660b",
@@ -251,6 +251,27 @@
         "他与普朗克的争论是关于物理学的基本任务和世界的本质",
         "量子力学的发展支持了马赫的观点，即世界是由观察者信息构成的",
         "这一观点挑战了传统的客观现实观念，并对我们理解世界和自身的关系有着深远的影响"
+      ]
+    },
+    {
+      "id": "lesswrong-c1f5b9a57d",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "阿里巴巴在中国的B300芯片",
+      "title_en": "Are Alibaba's B300s in China?",
+      "url": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china",
+      "published_at": "2026-12-10",
+      "tags": [
+        "人工智能",
+        "芯片技术",
+        "数据分析"
+      ],
+      "tldr": "作者通过数据分析发现阿里巴巴在中国使用B300芯片，并揭露了这些芯片的位置和使用情况",
+      "key_points": [
+        "作者发现阿里巴巴的L20D芯片实际上是B300芯片",
+        "B300芯片被用于阿里巴巴的RTP-LLM项目",
+        "作者通过分析数据和代码发现这些芯片位于中国的乌兰察布市",
+        "阿里巴巴使用这些芯片进行GLM-5.3推理计算"
       ]
     },
     {

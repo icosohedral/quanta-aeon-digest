@@ -1,6 +1,48 @@
 {
-  "updated_at": "2026-12-21T07:34:16+08:00",
+  "updated_at": "2026-12-21T23:20:43+08:00",
   "articles": [
+    {
+      "id": "aeon-b60d5730f6",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "失而复得：罗兴亚难民的寻亲之旅",
+      "title_en": "Lost and found",
+      "url": "https://aeon.co/videos/the-man-reuniting-families-in-the-worlds-largest-refugee-camp",
+      "published_at": "2026-12-21",
+      "tags": [
+        "难民",
+        "罗兴亚人",
+        "人道主义"
+      ],
+      "tldr": "纪录片《失而复得》讲述了罗兴亚难民卡马尔·侯赛因在世界最大难民营中寻找失散儿童的故事",
+      "key_points": [
+        "世界最大难民营库图帕朗位于孟加拉国，成立于1991年",
+        "纪录片《失而复得》讲述了罗兴亚难民卡马尔·侯赛因的寻亲故事",
+        "卡马尔·侯赛因在难民营中寻找失散儿童并将他们与家人团聚",
+        "纪录片由英国导演奥兰多·冯·艾因西德尔执导，记录了诺贝尔和平奖得主的工作"
+      ]
+    },
+    {
+      "id": "aeon-23a9f9bd01",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "镜中的智人",
+      "title_en": "The hominin in the mirror",
+      "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
+      "published_at": "2026-12-21",
+      "tags": [
+        "人类学",
+        "进化论",
+        "文学"
+      ],
+      "tldr": "尼安德特人是人类进化史上的一个谜团，科学家和作家们通过他们来反映和探讨人类的身份、归属和优越性",
+      "key_points": [
+        "尼安德特人的形象最初源自中世纪的野人传说，后来被科学家和作家们不断演绎和重构",
+        "尼安德特人的发现和研究揭示了人类进化史的复杂性和多样性，挑战了传统的人类优越性观念",
+        "尼安德特人的形象在科学和文学中经历了从低劣到高贵的转变，反映了人类社会的价值观和偏见的变化",
+        "尼安德特人研究揭示了人类与其他物种的亲缘关系和共享遗传特征，挑战了传统的人类中心主义观念"
+      ]
+    },
     {
       "id": "quanta-223864660b",
       "source": "quanta",

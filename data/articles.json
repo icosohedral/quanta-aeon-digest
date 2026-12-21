@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-21T23:20:43+08:00",
+  "updated_at": "2026-12-22T07:01:43+08:00",
   "articles": [
+    {
+      "id": "quanta-45a6ab484b",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "计算机科学领域的基本假设被推翻",
+      "title_en": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+      "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "published_at": "2026-12-21",
+      "tags": [
+        "计算机科学",
+        "算法设计",
+        "密码学"
+      ],
+      "tldr": "计算机科学领域的指数时间假设被推翻，导致对计算问题难度的理解发生重大变化，可能影响密码学和算法设计",
+      "key_points": [
+        "指数时间假设被OpenAI和Anthropic独立推翻，挑战了计算机科学领域的基本假设",
+        "3SAT问题的快速算法可能会导致其他计算问题的快速算法，影响密码学和算法设计",
+        "指数时间假设的推翻可能会导致对计算问题难度的重新评估，可能会发现新的快速算法",
+        "这一发现可能会影响密码学和算法设计，可能会导致新的安全风险和机遇"
+      ]
+    },
     {
       "id": "aeon-b60d5730f6",
       "source": "aeon",

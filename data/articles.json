@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-22T07:01:43+08:00",
+  "updated_at": "2026-12-22T19:37:04+08:00",
   "articles": [
+    {
+      "id": "aeon-05c0f5e237",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "绘制动态大脑地图",
+      "title_en": "Mapping our dynamic minds",
+      "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "published_at": "2026-12-22",
+      "tags": [
+        "神经科学",
+        "整脑建模",
+        "认知科学"
+      ],
+      "tldr": "通过整脑建模，科学家可以捕捉大脑活动并创建因果模型，帮助理解大脑的基本工作原理和减轻痛苦",
+      "key_points": [
+        "整脑建模是一种新的研究框架，结合生物学、数学和物理学原理来创建大脑活动的因果模型",
+        "这种模型可以帮助理解大脑的基本工作原理和减轻痛苦，甚至可能带来新的治疗方法",
+        "大脑的动态性和复杂性使其成为一个难以研究的对象，但整脑建模提供了一个新的研究途径",
+        "整脑建模不仅可以帮助理解大脑，还可以为建设智能系统和减轻环境压力提供参考"
+      ]
+    },
     {
       "id": "quanta-45a6ab484b",
       "source": "quanta",

@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-23T22:57:22+08:00",
+  "updated_at": "2026-12-24T04:41:40+08:00",
   "articles": [
+    {
+      "id": "quanta-967a12bf8f",
+      "source": "quanta",
+      "source_name": "Quanta Magazine",
+      "title_zh": "数学史上的一年",
+      "title_en": "The Year Mathematics Changed Forever",
+      "url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+      "published_at": "2026-12-23",
+      "tags": [
+        "数学",
+        "人工智能",
+        "突破"
+      ],
+      "tldr": "2026年，数学领域发生了多项重大突破，包括凯克雅猜想、纳维-斯托克斯方程和黎曼假设的证明，这些发现改变了数学的发展轨迹",
+      "key_points": [
+        "2026年，数学家Hong Wang和Joshua Zahl证明了凯克雅猜想",
+        "OpenAI发布了722篇数学论文，包括四维凯克雅猜想的证明",
+        "数学家Levent Alpöge和Anthropic的Claude证明了黎曼假设",
+        "这些发现引发了数学家们的激动、困惑和忧虑"
+      ]
+    },
     {
       "id": "aeon-32751e5ec1",
       "source": "aeon",

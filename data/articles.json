@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-23T08:29:41+08:00",
+  "updated_at": "2026-12-23T22:57:22+08:00",
   "articles": [
+    {
+      "id": "aeon-32751e5ec1",
+      "source": "aeon",
+      "source_name": "Aeon",
+      "title_zh": "与大瑟尔共舞",
+      "title_en": "Penny, here",
+      "url": "https://aeon.co/videos/life-itself-seems-a-long-mystical-poem-for-95-year-old-penny",
+      "published_at": "2026-12-23",
+      "tags": [
+        "纪录片",
+        "老龄化",
+        "生命哲学"
+      ],
+      "tldr": "纪录片《Penny, Here》讲述了95岁的佩妮在加州海岸的生活，她以开放和好奇的心态面对老龄化，拥抱生命的美丽",
+      "key_points": [
+        "佩妮的生活是对生命美丽的赞颂，她以诗意的语言表达自己的想法和感受",
+        "纪录片通过观察佩妮的生活，展现了她对老龄化的态度和她对生活的热爱",
+        "佩妮的生活充满了音乐、诗歌和自然，她以这些元素来表达自己的情感和思想",
+        "纪录片鼓励观众以耐心和开放的心态来面对生活，拥抱未来的不确定性"
+      ]
+    },
     {
       "id": "aeon-05c0f5e237",
       "source": "aeon",

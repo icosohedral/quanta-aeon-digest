@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T04:41:40+08:00",
+  "updated_at": "2026-12-24T16:51:51+08:00",
   "articles": [
     {
       "id": "quanta-967a12bf8f",
@@ -251,6 +251,26 @@
         "他担心民主容易被魅力领袖操控和无序自由",
         "柏拉图认为治理是一种知识，需要真正懂得治国之道的人来掌舵",
         "他的思想仍可应用于现代的代议民主制度"
+      ]
+    },
+    {
+      "id": "lesswrong-02b68d7149",
+      "source": "lesswrong",
+      "source_name": "LessWrong",
+      "title_zh": "替代弹性：一个极度被低估的概念",
+      "title_en": "Elasticity of substitution: an extremely underrated concept",
+      "url": "https://www.lesswrong.com/posts/4rhgwcagJwQGnEhhq/elasticity-of-substitution-an-extremely-underrated-concept",
+      "published_at": "2026-12-15",
+      "tags": [
+        "经济学",
+        "替代弹性",
+        "资源配置"
+      ],
+      "tldr": "替代弹性衡量资源替代的灵活性，反映资源价格变化对消费行为的影响，具有重要的理论和实践意义",
+      "key_points": [
+        "替代弹性定义为资源价格变化引起的消费行为变化的衡量指标",
+        "替代弹性高表明资源之间具有较强的替代性，低表明资源之间具有较强的互补性",
+        "替代弹性在经济学和决策分析中具有重要应用价值，帮助我们理解资源配置和价格变化的影响"
       ]
     },
     {
